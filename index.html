@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
+
+<script>
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    history.scrollRestoration = 'manual';
+    document.documentElement.style.visibility = 'hidden';
+}
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Kruh otevřené rodiny</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 
@@ -42,7 +51,9 @@ body{
     margin:auto;
 }
 
-
+/* ===================================
+   HEADER
+=================================== */
 
 header{
     position:fixed;
@@ -99,11 +110,12 @@ header.scrolled{
 
 .cta{
     background:#efd16f;
-    color:var(--brown);
+    color:#000;
     text-decoration:none;
     padding:15px 30px;
     border-radius:999px;
     font-size:15px;
+    font-weight:500;
     transition:.25s;
     position:absolute;
     right:0;
@@ -175,7 +187,7 @@ header.scrolled{
 =================================== */
 
 footer{
-    padding:60px 0;
+    padding:30px 0;
     text-align:center;
     border-top:1px solid #eee;
 }
@@ -186,7 +198,7 @@ footer img{
 }
 
 footer p{
-    color:#888;
+    color:#000;
     font-size:14px;
 }
 
@@ -271,7 +283,1610 @@ footer p{
 
 }
 
+
+/* Nové sekce – desktop */
+:root{--paper:#fff8e9;--honey:#f9e6b7;--ink:#4b2d20}
+body{color:#000;background:var(--paper)}
+section[id]{scroll-margin-top:100px}
+.content-section{position:relative;padding:100px 0;background:radial-gradient(ellipse at 12% 10%,#f9e4b466,transparent 55%),var(--paper)}
+.content-section.alt{background:radial-gradient(ellipse at 90% 30%,#fff9ec,transparent 65%),#f9e8c3}
+.content-section:before{content:'';position:absolute;top:-25px;left:0;width:100%;height:26px;background:inherit;clip-path:polygon(0 70%,10% 20%,20% 35%,32% 80%,45% 45%,58% 10%,70% 40%,83% 75%,94% 30%,100% 50%,100% 100%,0 100%);pointer-events:none}
+.content-section .container{max-width:1180px;position:relative}
+.content-section h2{font-family:'Lora',Georgia,serif;font-size:clamp(32px,3.3vw,48px);font-weight:500;line-height:1.2;color:#000;margin:0 0 20px;text-align:left}
+
+.content-section p{
+    font-family:'Lato',sans-serif;
+    font-size:17px;
+    line-height:1.7;
+    margin:0 0 18px;
+    color:#000;
+    text-align:left;
+}
+.eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#000;margin-bottom:12px;display:block}
+.heart-line{display:flex;align-items:center;gap:12px;color:#c58c26;font-size:30px;margin:0 0 25px;line-height:1}
+.heart-line:before,.heart-line:after{content:'';height:1px;width:65px;background:#d6a64c}
+.split{display:grid;grid-template-columns: .85fr 1.15fr;gap:65px;align-items:center}
+.split.reverse{grid-template-columns:1.2fr .8fr}
+.art{width:100%;height:auto;display:block}
+.portrait{width:100%;max-height:510px;object-fit:cover;object-position:center 30%;border-radius:48% 48% 18px 18px;border:5px solid #fff9ec;box-shadow:0 0 0 1px #d9b66b;display:block}
+.intro-more{max-width:800px;margin:35px auto 0;border-top:1px solid #dcbf80;padding-top:24px}
+.intro-more summary,.education summary{
+    cursor:pointer;
+    color:#000;
+    font-weight:500;
+    list-style:none;
+    background:#f4d480;
+    border-radius:30px;
+    padding:13px 24px;
+    width:fit-content;
+    margin:0 auto 22px;
+    transition:.25s;
+}
+
+.intro-more summary:hover,
+.education summary:hover{
+    transform:translateY(-2px);
+}
+
+.intro-more[open] summary{
+    display:none;
+}
+
+.intro-close{
+    display:block;
+    cursor:pointer;
+    color:#000;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:500;
+    background:#f4d480;
+    border:0;
+    border-radius:30px;
+    padding:13px 24px;
+    margin:30px auto 0;
+    transition:.25s;
+}
+
+.intro-close:hover{
+    transform:translateY(-2px);
+}
+
+.intro-more[open] p,
+.intro-more[open] .intro-close{
+    animation:introReveal .45s ease both;
+}
+
+@keyframes introReveal{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.value{padding:10px 24px;border-right:1px solid #d9b66b}.value:last-child{border:0}
+.value img{width:100px;height:94px;object-fit:contain}
+
+.value h3{
+    font:500 27px 'Lora',Georgia,serif;
+    margin:4px 0 4px;
+}
+
+.service h3{
+    font:500 27px 'Lora',Georgia,serif;
+    margin:12px 0;
+}
+
+.value p{text-align:center;margin:0}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:25px 0}.checks li{
+    position:relative;
+    padding-left:28px;
+    line-height:1.65;
+    font-family:'Lato',sans-serif;
+    font-size:17px;
+}
+
+.checks li:before{content:'✓';position:absolute;left:0;color:#b98420;font-weight:bold}
+.course-list{grid-template-columns:1fr}
+
+.button{
+    display:inline-block;
+    background:#efd078;
+    color:#000;
+    text-decoration:none;
+    padding:14px 27px;
+    border-radius:40px;
+    font-weight:500;
+    margin-top:8px;
+    transition:.25s;
+}
+
+.button:hover{
+    transform:translateY(-2px);
+}
+
+.inline-arrow{
+    display:inline-block;
+    color:#c58c26;
+    font-size:28px;
+    font-weight:700;
+    line-height:1;
+    vertical-align:middle;
+position:relative;
+top:-5px;
+    text-decoration:none;
+    padding:4px 8px;
+    transition:transform .25s ease;
+}
+
+.inline-arrow:hover{
+    transform:translateX(5px);
+}
+
+.education{margin:40px auto 0;max-width:950px}.timeline{list-style:none;border-left:1px solid #cfa34f;padding-left:25px}
+
+.timeline li{
+    padding:8px 0;
+    line-height:1.6;
+    border-bottom:1px solid #e8d5ad;
+    font-family:'Lato',sans-serif;
+}
+.timeline strong{color:#000;display:inline-block;min-width:125px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.service{padding:30px;background:#fff9ed;border:1px solid #ead3a1;border-radius:40px 12px;text-align:center}.service p{text-align:center}.center{text-align:center}.center h2,.center p{text-align:center}.center .heart-line{justify-content:center}
+footer{background:#f8e9ca;border:0}footer a{color:inherit;text-decoration:none}
+.hamburger{pointer-events:auto!important;z-index:1200;background:none;border:0}.mobile-menu{overflow:auto;background:#fff8e9;visibility:hidden}.mobile-menu.active{visibility:visible}.menu-open{overflow:hidden}.close-menu{border:0;background:none;font-size:34px;color:var(--brown);position:absolute;right:24px;top:24px;cursor:pointer}
+@media(min-width:901px) and (max-width:1250px){.menu{gap:14px}.menu a{font-size:13px}.logo img{width:145px}.cta{padding:12px 16px;font-size:13px}}
+
+@media(min-width:901px){
+    #intro h2{
+        font-size:clamp(28px,3.1vw,42px);
+    }
+
+    #intro .split{
+        gap:40px;
+    }
+
+    #intro .split p{
+        max-width:600px;
+    }
+
+#intro:before{
+    display:none;
+}
+
+#intro{
+    background:linear-gradient(
+        to bottom,
+        #f9f1e2 0,
+        #fff8e9 90px
+    );
+    padding-top:55px;
+    padding-bottom:10px;
+}
+
+.hero img{
+    mask-image:linear-gradient(
+        to bottom,
+        #000 calc(100% - 25px),
+        transparent 100%
+    );
+}
+
+.hero{
+    background:#f9f1e2;
+}
+
+#values{
+    padding:65px 0 35px;
+}
+
+#values,
+#blog{
+    background:radial-gradient(
+        ellipse at 90% 45%,
+        #fff9ec,
+        transparent 65%
+    ), #f9e8c3;
+}
+
+#values::before,
+#blog::before{
+    top:0;
+    height:65px;
+    background:#fff8e9;
+    clip-path:none;
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H1440 V25 C1200 65 1080 5 900 25 S650 50 480 25 S180 65 0 25 Z' fill='black'/%3E%3C/svg%3E");
+    mask-size:100% 100%;
+    mask-repeat:no-repeat;
+}
+
+#services::before,
+#about::before{
+    display:none;
+}
+
+#values::after,
+#blog::after,
+#about::after{
+    content:'';
+    position:absolute;
+    bottom:-25px;
+    left:0;
+    width:100%;
+    height:55px;
+    z-index:2;
+    pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C180 -15 260 45 440 20 S650 45 840 15 S1100 45 1280 20 S1400 30 1440 10 L1440 35 C1300 65 1180 25 1000 45 S760 25 600 45 S350 25 180 45 S60 30 0 50 Z' fill='%23efce88' opacity='1'/%3E%3C/svg%3E");
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+}
+
+#services h2,
+#blog h2,
+#about h2{
+    font-size:clamp(28px,3.1vw,42px);
+}
+
+#services h2{
+    margin-bottom:5px;
+}
+
+#blog h2{
+    margin-bottom:20px;
+}
+
+.familylab-label{
+    display:block;
+    width:220px;
+    height:auto;
+    margin:0 0 20px;
+}
+
+#services .checks li::before,
+#blog .checks li::before{
+    content:'';
+    position:absolute;
+    left:0;
+    top:3px;
+    width:20px;
+    height:20px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12 L10 18 L21 5' fill='none' stroke='%23dfa331' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+#services{
+    padding:65px 0;
+}
+
+#services .checks,
+#blog .checks{
+    gap:10px 28px;
+    margin:20px 0;
+}
+
+#services p{
+    line-height:1.6;
+    margin-bottom:14px;
+}
+
+#services .portrait{
+    max-height:460px;
+    width:100%;
+    object-position:center 48%;
+}
+
+#blog .course-image{
+    display:block;
+    width:100%;
+    height:auto;
+    filter:saturate(0.75) contrast(1.12) brightness(0.96);
+    opacity:1;
+}
+
+#blog{
+    padding-bottom:80px;
+}
+
+#blog .checks{
+    margin-bottom:0;
+}
+#about .portrait{
+    width:94.12%;
+    max-height:480px;
+    justify-self:center;
+}
+}
+
+/* Tablet */
+@media(max-width:900px){.content-section{padding:65px 0}.split,.split.reverse{gap:30px;grid-template-columns:1fr 1fr}.value{padding:8px}.services-grid{gap:12px}.service{padding:18px}.logo img{width:auto}.content-section p{font-size:16px}}
+/* Mobil – hero zůstává původní */
+@media(max-width:600px){.content-section{padding:55px 0}.split,.split.reverse,.values,.services-grid,.checks{grid-template-columns:1fr}.split{gap:25px}.art{max-width:340px;margin:auto}.portrait{max-width:330px;margin:auto;max-height:400px}.value{border:0;border-bottom:1px solid #d9b66b;padding:15px 0 25px}.content-section h2{text-align:center}.heart-line{justify-content:center}.eyebrow{text-align:center}.timeline strong{display:block}.mobile-menu{width:min(300px,100%)}.content-section .container{width:88%}}
+
+/* Dočasně skrytá sekce Služby */
+#offer{
+    display:none;
+}
+
+/* O MNĚ */
+
+#about .about-divider{
+    width:70%;
+    height:1px;
+    background:rgba(190,150,55,0.5);
+    margin:25px auto 28px;
+}
+
+#about .education{
+    margin-top:0;
+}
+
+@media(min-width:901px){
+    #about .education{
+        width:70%;
+        max-width:none;
+    }
+
+    #about .timeline{
+    width:calc(100% + 26px);
+    margin-left:-26px;
+    padding-left:60px;
+}
+}
+
+#about{
+    padding-top:65px;
+}
+
+.education[open] summary{
+    display:none;
+}
+
+.education[open] .timeline,
+.education[open] .intro-close{
+    animation:introReveal .45s ease both;
+}
+
+/* Přechod do kontaktní sekce */
+
+@media(min-width:901px){
+    #contact::before{
+        display:none;
+    }
+}
+
+/* ===================================
+   TABLET – 601px až 1024px
+=================================== */
+
+@media (min-width:601px) and (max-width:1024px){
+
+    /* ZÁKLADNÍ ROZVRŽENÍ */
+
+    .container,
+    .content-section .container{
+        width:90%;
+        max-width:900px;
+    }
+
+    .content-section{
+        padding:65px 0;
+    }
+
+    section[id]{
+        scroll-margin-top:85px;
+    }
+
+
+    /* NAVIGACE */
+
+    header{
+        background:rgba(248,243,232,.98);
+    }
+
+    .navbar{
+        width:92%;
+        height:80px;
+        min-height:80px;
+    }
+
+    .logo{
+        top:50%;
+        transform:translateY(-50%);
+    }
+
+    .logo img{
+        width:165px;
+        height:auto;
+    }
+
+    .menu,
+    .cta{
+        display:none;
+    }
+
+    .hamburger{
+        display:flex;
+        top:50%;
+        right:0;
+        transform:translateY(-50%);
+    }
+
+    .hamburger span{
+        width:30px;
+        height:3px;
+    }
+
+    .mobile-menu{
+    width:340px;
+    height:100dvh;
+    padding:110px 35px 35px;
+    text-align:center;
+    background:#fff8e9;
+    box-shadow:-8px 0 30px rgba(75,45,32,.08);
+}
+
+.mobile-menu a{
+    font-size:21px;
+    font-weight:500;
+    color:var(--brown);
+    margin-bottom:28px;
+    transition:color .25s;
+}
+
+.mobile-menu a:hover{
+    color:#b98420;
+}
+
+.mobile-menu .mobile-cta{
+    display:block;
+    width:fit-content;
+    margin:40px auto 0;
+    padding:15px 25px;
+    background:#efd16f;
+    color:#000;
+    border-radius:999px;
+    font-size:17px;
+}
+
+.close-menu{
+    font-size:42px;
+    font-weight:300;
+    line-height:1;
+    color:var(--brown);
+    top:25px;
+    right:28px;
+}
+
+.menu-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(45,30,20,.25);
+    z-index:1050;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .3s, visibility .3s;
+}
+
+body.menu-open .menu-overlay{
+    opacity:1;
+    visibility:visible;
+}
+
+
+    /* HERO */
+
+    .hero{
+        padding-top:80px;
+        background:#f9f1e2;
+    }
+
+    .hero img{
+        content:url("hero.png");
+        width:100%;
+        height:auto;
+        mask-image:linear-gradient(
+            to bottom,
+            #000 calc(100% - 25px),
+            transparent 100%
+        );
+    }
+
+
+    /* TYPOGRAFIE */
+
+    .content-section h2,
+    #intro h2,
+    #services h2,
+    #blog h2,
+    #about h2{
+        font-size:clamp(28px,3.8vw,36px);
+        line-height:1.25;
+        margin-bottom:18px;
+    }
+
+    .content-section p{
+        font-size:17px;
+        line-height:1.65;
+        margin-bottom:16px;
+    }
+
+    .checks li{
+        font-size:16px;
+        line-height:1.6;
+    }
+
+
+    /* DVOUSLOUPCOVÉ SEKCE */
+
+    .split,
+    .split.reverse{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:30px;
+        align-items:center;
+    }
+
+    .split > *{
+        min-width:0;
+    }
+
+    .art{
+        width:100%;
+        height:auto;
+    }
+
+    .portrait{
+        width:100%;
+        max-height:430px;
+        object-fit:cover;
+    }
+
+
+    /* ÚVOD */
+
+    #intro{
+        background:linear-gradient(
+            to bottom,
+            #f9f1e2 0,
+            #fff8e9 90px
+        );
+        padding:40px 0 15px;
+    }
+
+    #intro::before{
+        display:none;
+    }
+
+    #intro .split{
+        gap:30px;
+    }
+
+    #intro .split p{
+        max-width:none;
+    }
+
+    .intro-more{
+        width:90%;
+        max-width:750px;
+        margin:25px auto 0;
+        padding-top:22px;
+    }
+
+    .intro-more summary{
+        margin-bottom:18px;
+    }
+
+
+    /* OTEVŘENOST – UVĚDOMĚNÍ – RESPEKT */
+
+    #values{
+        padding:60px 0 35px;
+    }
+
+    .values{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:12px;
+    }
+
+    .value{
+        padding:10px 14px;
+    }
+
+    .value img{
+        width:85px;
+        height:80px;
+    }
+
+    .value h3{
+        font-size:24px;
+        margin:8px 0;
+    }
+
+    .value p{
+        font-size:15px;
+        line-height:1.55;
+        text-align:center;
+        margin:0;
+    }
+
+
+    /* SEMINÁŘE */
+
+    #services{
+        padding:65px 0;
+    }
+
+    #services h2{
+        margin-bottom:10px;
+    }
+
+    .familylab-label{
+        display:block;
+        width:190px;
+        height:auto;
+        margin:0 0 18px;
+    }
+
+    #services .checks{
+        grid-template-columns:1fr;
+        gap:9px;
+        margin:20px 0;
+    }
+
+    #services .portrait{
+        width:100%;
+        max-height:430px;
+        object-position:center 48%;
+    }
+
+    .inline-arrow{
+        font-size:25px;
+        padding:2px 6px;
+    }
+
+
+    /* KURZ HRAVOSTÍ K SOBĚ */
+
+    #blog{
+        padding:70px 0 65px;
+    }
+
+    #blog .course-image{
+        display:block;
+        width:100%;
+        height:auto;
+        filter:saturate(0.75) contrast(1.12) brightness(0.96);
+        opacity:1;
+    }
+
+    #blog .checks{
+        grid-template-columns:1fr;
+        gap:10px;
+        margin:20px 0 0;
+    }
+
+
+    /* ZLATÉ FAJFKY */
+
+    #services .checks li::before,
+    #blog .checks li::before{
+        content:'';
+        position:absolute;
+        left:0;
+        top:3px;
+        width:19px;
+        height:19px;
+        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12 L10 18 L21 5' fill='none' stroke='%23dfa331' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+
+
+    /* O MNĚ */
+
+    #about{
+        padding:65px 0 55px;
+    }
+
+    #about .portrait{
+        width:100%;
+        max-height:430px;
+        justify-self:center;
+    }
+
+    #about .about-divider{
+        width:85%;
+        margin:25px auto;
+    }
+
+    #about .education{
+        width:85%;
+        max-width:none;
+        margin:0 auto;
+    }
+
+    #about .timeline{
+        width:100%;
+        margin-left:0;
+        padding-left:20px;
+    }
+
+    .timeline li{
+        font-size:16px;
+        padding:10px 0;
+    }
+
+    .timeline strong{
+        min-width:110px;
+    }
+
+
+    /* ROZBALOVACÍ TLAČÍTKA */
+
+    .intro-more summary,
+    .education summary,
+    .intro-close{
+        font-size:15px;
+        padding:12px 24px;
+    }
+
+
+    /* DEKORATIVNÍ PŘECHODY */
+
+    #values,
+    #blog{
+        background:radial-gradient(
+            ellipse at 90% 45%,
+            #fff9ec,
+            transparent 65%
+        ), #f9e8c3;
+    }
+
+    #values::before,
+    #blog::before{
+        top:0;
+        height:45px;
+        background:#fff8e9;
+        clip-path:none;
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H1440 V25 C1200 65 1080 5 900 25 S650 50 480 25 S180 65 0 25 Z' fill='black'/%3E%3C/svg%3E");
+        mask-size:100% 100%;
+        mask-repeat:no-repeat;
+    }
+
+    #services::before,
+    #about::before,
+    #contact::before{
+        display:none;
+    }
+
+    #values::after,
+    #blog::after,
+    #about::after{
+        content:'';
+        position:absolute;
+        bottom:-18px;
+        left:0;
+        width:100%;
+        height:40px;
+        z-index:2;
+        pointer-events:none;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C180 -15 260 45 440 20 S650 45 840 15 S1100 45 1280 20 S1400 30 1440 10 L1440 35 C1300 65 1180 25 1000 45 S760 25 600 45 S350 25 180 45 S60 30 0 50 Z' fill='%23efce88'/%3E%3C/svg%3E");
+        background-size:100% 100%;
+        background-repeat:no-repeat;
+    }
+
+
+    /* SLUŽBY – ZATÍM SKRYTÉ */
+
+    #offer{
+        display:none;
+    }
+
+    .services-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:20px;
+    }
+
+    .service{
+        padding:25px;
+    }
+
+    .service:last-child:nth-child(odd){
+        grid-column:1 / -1;
+        width:calc(50% - 10px);
+        justify-self:center;
+    }
+
+
+    /* KONTAKT */
+
+    #contact{
+        padding:65px 0 45px;
+    }
+
+    #contact h2,
+    #contact p{
+        text-align:center;
+    }
+
+    #contact .heart-line{
+        justify-content:center;
+    }
+
+
+    /* FOOTER */
+
+    footer{
+        padding:20px 0;
+    }
+
+    footer img{
+        display:block;
+        height:55px;
+        width:auto;
+        margin:0 auto 12px;
+    }
+
+    footer p{
+        width:90%;
+        margin:0 auto;
+        font-size:12px;
+        line-height:1.7;
+        text-align:center;
+    }
+
+}
+
+
+/* ===================================
+   MENŠÍ TABLETY – 601px až 800px
+=================================== */
+
+@media (min-width:601px) and (max-width:800px){
+
+    .content-section .container{
+        width:88%;
+        max-width:650px;
+    }
+
+    .split,
+    .split.reverse{
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+
+    .content-section h2,
+    #intro h2,
+    #services h2,
+    #blog h2,
+    #about h2{
+        text-align:center;
+        font-size:32px;
+    }
+
+    .art,
+    #blog .course-image{
+        width:75%;
+        max-width:400px;
+        margin:0 auto;
+    }
+
+    .portrait,
+    #services .portrait,
+    #about .portrait{
+        width:75%;
+        max-width:380px;
+        max-height:450px;
+        margin:0 auto;
+    }
+
+    #services .portrait{
+        grid-row:1;
+    }
+
+    .familylab-label{
+        margin:0 auto 20px;
+    }
+
+    #services .checks{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px 20px;
+    }
+
+    .value{
+        padding:10px;
+    }
+
+    .value h3{
+        font-size:21px;
+    }
+
+    .value p{
+        font-size:14px;
+    }
+
+    #about .education,
+    #about .about-divider{
+        width:95%;
+    }
+
+    .intro-more{
+        width:100%;
+    }
+
+}
+
+/* ===================================
+   MOBIL – do 600px
+=================================== */
+
+@media (max-width:600px){
+
+    /* ZÁKLADNÍ ROZVRŽENÍ */
+
+    .container,
+    .content-section .container{
+        width:88%;
+        max-width:480px;
+    }
+
+    .content-section{
+        padding:45px 0;
+    }
+
+    section[id]{
+        scroll-margin-top:72px;
+    }
+
+    img{
+        max-width:100%;
+    }
+
+
+    /* NAVIGACE */
+
+    header{
+        background:rgba(248,243,232,.98);
+    }
+
+    .navbar{
+        width:90%;
+        height:70px;
+        min-height:70px;
+    }
+
+    .logo{
+        top:50%;
+        left:0;
+        transform:translateY(-50%);
+    }
+
+    .logo img{
+        width:145px;
+        height:auto;
+    }
+
+    .menu,
+    .cta{
+        display:none;
+    }
+
+    .hamburger{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        width:44px;
+        height:44px;
+        gap:5px;
+        right:-5px;
+        top:50%;
+        transform:translateY(-50%);
+    }
+
+    .hamburger span{
+        width:27px;
+        height:3px;
+        background:var(--brown);
+    }
+
+
+    /* VYSOUVACÍ MENU */
+
+    .mobile-menu{
+        width:min(300px,85vw);
+        height:100vh;
+        height:100dvh;
+        padding:80px 20px 30px;
+        text-align:center;
+        background:#fff8e9;
+        box-shadow:-8px 0 30px rgba(75,45,32,.08);
+        overscroll-behavior:contain;
+    }
+
+    .mobile-menu a{
+        font-size:19px;
+        font-weight:500;
+        color:var(--brown);
+        margin-bottom:12px;
+        padding:10px 0;
+        line-height:1.3;
+        transition:color .25s;
+    }
+
+    .mobile-menu a:hover{
+        color:#b98420;
+    }
+
+    .mobile-menu .mobile-cta{
+        display:block;
+        width:fit-content;
+        max-width:100%;
+        margin:25px auto 0;
+        padding:14px 22px;
+        background:#efd16f;
+        color:#000;
+        border-radius:999px;
+        font-size:15px;
+    }
+
+    .close-menu{
+        font-size:38px;
+        font-weight:300;
+        line-height:1;
+        color:var(--brown);
+        width:44px;
+        height:44px;
+        top:15px;
+        right:15px;
+    }
+
+    .menu-overlay{
+        position:fixed;
+        inset:0;
+        background:rgba(45,30,20,.25);
+        z-index:1050;
+        opacity:0;
+        visibility:hidden;
+        transition:opacity .3s, visibility .3s;
+    }
+
+    body.menu-open .menu-overlay{
+        opacity:1;
+        visibility:visible;
+    }
+
+    body.menu-open{
+        overflow:hidden;
+    }
+
+
+    /* HERO */
+
+    .hero{
+        padding-top:70px;
+        background:#f9f1e2;
+    }
+
+    .hero img{
+    content:url("hero-mobil.png");
+    display:block;
+    width:100%;
+    height:auto;
+    mask-image:linear-gradient(
+        to bottom,
+        #000 calc(100% - 45px),
+        transparent 100%
+    );
+}
+
+
+    /* TYPOGRAFIE */
+
+    .content-section h2,
+    #intro h2,
+    #services h2,
+    #blog h2,
+    #about h2{
+        font-size:clamp(26px,7vw,32px);
+        font-weight:500;
+        line-height:1.25;
+        text-align:center;
+        margin-bottom:20px;
+    }
+
+    .content-section p{
+        font-size:16px;
+        line-height:1.65;
+        text-align:left;
+        margin-bottom:15px;
+    }
+
+    .content-section p:last-child{
+        margin-bottom:0;
+    }
+
+    .checks li{
+        font-size:16px;
+        line-height:1.55;
+    }
+
+
+    /* JEDNOSLOUPCOVÉ ROZVRŽENÍ */
+
+    .split,
+    .split.reverse{
+        grid-template-columns:minmax(0,1fr);
+        gap:25px;
+        align-items:center;
+    }
+
+    .split > *{
+        min-width:0;
+    }
+
+    .art{
+        display:block;
+        width:95%;
+        max-width:340px;
+        height:auto;
+        margin:0 auto;
+    }
+
+    .portrait{
+        display:block;
+        width:90%;
+        max-width:320px;
+        height:auto;
+        max-height:400px;
+        margin:0 auto;
+        object-fit:cover;
+        border-width:4px;
+    }
+
+
+    /* ÚVOD */
+
+    #intro{
+    background:linear-gradient(
+        to bottom,
+        #f9f1e2 0,
+        #fff8e9 90px
+    );
+    padding:35px 0 15px;
+}
+
+    #intro::before{
+        display:none;
+    }
+
+    #intro .split{
+    gap:0;
+}
+
+#intro .split > div{
+    display:contents;
+}
+
+#intro .split h2{
+    order:1;
+    margin-bottom:18px;
+}
+
+#intro .art{
+    order:2;
+    width:65%;
+    max-width:220px;
+    margin:0 auto 22px;
+}
+
+#intro .split p{
+    order:3;
+}
+
+    #intro .split p{
+        max-width:none;
+    }
+
+    .intro-more{
+        width:100%;
+        max-width:none;
+        margin:25px auto 0;
+        padding-top:20px;
+    }
+
+    .intro-more summary{
+        margin-bottom:15px;
+    }
+
+
+    /* OTEVŘENOST – UVĚDOMĚNÍ – RESPEKT */
+
+    #values{
+        padding:40px 0 30px;
+    }
+
+    .values{
+        grid-template-columns:minmax(0,1fr);
+        gap:0;
+    }
+
+    .value{
+        width:100%;
+        max-width:300px;
+        margin:0 auto;
+        padding:20px 10px 25px;
+        border:0;
+        border-bottom:1px solid #d9b66b;
+    }
+
+    .value:first-child{
+        padding-top:5px;
+    }
+
+    .value:last-child{
+        border:0;
+        padding-bottom:5px;
+    }
+
+    .value img{
+        width:85px;
+        height:80px;
+        object-fit:contain;
+    }
+
+    .value h3{
+        font-size:25px;
+        margin:6px 0 8px;
+    }
+
+    .value p{
+        font-size:16px;
+        line-height:1.55;
+        text-align:center;
+        margin:0;
+    }
+
+
+    /* INSPIRAČNÍ SEMINÁŘE */
+
+    #services{
+        padding:45px 0;
+    }
+
+    #services .split{
+        gap:25px;
+    }
+
+    #services .portrait{
+    grid-row:1;
+    width:90%;
+    max-width:320px;
+    height:350px;
+    max-height:350px;
+    object-fit:cover;
+    object-position:center 48%;
+    margin:0 auto;
+}
+
+    #services h2{
+        margin-bottom:12px;
+    }
+
+    .familylab-label{
+        display:block;
+        width:180px;
+        max-width:80%;
+        height:auto;
+        margin:0 auto 20px;
+    }
+
+    #services .checks{
+        grid-template-columns:minmax(0,1fr);
+        gap:10px;
+        margin:22px 0;
+    }
+
+    .inline-arrow{
+        font-size:25px;
+        padding:3px 6px;
+        top:-2px;
+    }
+
+
+    /* KURZ HRAVOSTÍ K SOBĚ */
+
+    #blog{
+        padding:45px 0;
+    }
+
+    #blog .split{
+        gap:20px;
+    }
+
+    #blog .course-image{
+        display:block;
+        width:75%;
+max-width:250px;
+        height:auto;
+        margin:0 auto;
+        filter:saturate(0.75) contrast(1.12) brightness(0.96);
+        opacity:1;
+    }
+
+    #blog .checks{
+        grid-template-columns:minmax(0,1fr);
+        gap:12px;
+        margin:20px 0 0;
+    }
+
+
+    /* ZLATÉ FAJFKY */
+
+    #services .checks li,
+    #blog .checks li{
+        padding-left:26px;
+    }
+
+    #services .checks li::before,
+    #blog .checks li::before{
+        content:'';
+        position:absolute;
+        left:0;
+        top:3px;
+        width:18px;
+        height:18px;
+        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12 L10 18 L21 5' fill='none' stroke='%23dfa331' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+
+
+    /* O MNĚ */
+
+    #about{
+        padding:45px 0 35px;
+    }
+
+    #about .split{
+        gap:25px;
+    }
+
+    #about .portrait{
+    width:90%;
+    max-width:320px;
+    height:350px;
+    max-height:350px;
+    object-fit:cover;
+    margin:0 auto;
+    justify-self:center;
+}
+
+    #about .about-divider{
+        width:100%;
+        margin:25px auto 20px;
+    }
+
+    #about .education{
+        width:100%;
+        max-width:none;
+        margin:0 auto;
+    }
+
+    #about .timeline{
+        width:100%;
+        margin-left:0;
+        padding-left:18px;
+    }
+
+    .timeline li{
+        font-size:15px;
+        line-height:1.6;
+        padding:12px 0;
+    }
+
+    .timeline strong{
+        display:block;
+        min-width:0;
+        margin-bottom:3px;
+        color:var(--brown);
+    }
+
+
+    /* ROZBALOVACÍ TLAČÍTKA */
+
+    .intro-more summary,
+    .education summary,
+    .intro-close{
+        font-size:15px;
+        padding:13px 22px;
+        max-width:100%;
+        text-align:center;
+    }
+
+    .intro-close{
+        margin:22px auto 0;
+    }
+
+    .intro-more summary::-webkit-details-marker,
+    .education summary::-webkit-details-marker{
+        display:none;
+    }
+
+
+    /* DEKORATIVNÍ PŘECHODY */
+
+    #values,
+    #blog{
+        background:radial-gradient(
+            ellipse at 90% 45%,
+            #fff9ec,
+            transparent 65%
+        ), #f9e8c3;
+    }
+
+    #values::before,
+    #blog::before{
+        top:0;
+        height:28px;
+        background:#fff8e9;
+        clip-path:none;
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H1440 V25 C1200 65 1080 5 900 25 S650 50 480 25 S180 65 0 25 Z' fill='black'/%3E%3C/svg%3E");
+        mask-size:100% 100%;
+        mask-repeat:no-repeat;
+    }
+
+    #services::before,
+    #about::before,
+    #contact::before{
+        display:none;
+    }
+
+    #values::after,
+    #blog::after,
+    #about::after{
+        content:'';
+        position:absolute;
+        bottom:-12px;
+        left:0;
+        width:100%;
+        height:28px;
+        z-index:2;
+        pointer-events:none;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C180 -15 260 45 440 20 S650 45 840 15 S1100 45 1280 20 S1400 30 1440 10 L1440 35 C1300 65 1180 25 1000 45 S760 25 600 45 S350 25 180 45 S60 30 0 50 Z' fill='%23efce88'/%3E%3C/svg%3E");
+        background-size:100% 100%;
+        background-repeat:no-repeat;
+    }
+
+
+    /* SLUŽBY – ZATÍM SKRYTÉ */
+
+    #offer{
+        display:none;
+    }
+
+    .services-grid{
+        grid-template-columns:minmax(0,1fr);
+        gap:18px;
+    }
+
+    .service{
+        padding:25px 20px;
+    }
+
+    .service h3{
+        font-size:24px;
+    }
+
+    .service p{
+        text-align:center;
+    }
+
+    .service .button{
+        font-size:15px;
+        padding:12px 22px;
+    }
+
+
+    /* KONTAKT */
+
+    #contact{
+        padding:45px 0 35px;
+    }
+
+    #contact h2{
+        text-align:center;
+        margin-bottom:15px;
+    }
+
+    #contact p{
+        text-align:center;
+        overflow-wrap:anywhere;
+    }
+
+    #contact .heart-line{
+        justify-content:center;
+        font-size:27px;
+        margin-bottom:20px;
+    }
+
+    #contact .heart-line::before,
+    #contact .heart-line::after{
+        width:45px;
+    }
+
+
+    /* FOOTER */
+
+    footer{
+        padding:18px 0;
+    }
+
+    footer img{
+        display:block;
+        width:auto;
+        height:50px;
+        margin:0 auto 10px;
+    }
+
+    footer p{
+        width:88%;
+        max-width:400px;
+        margin:0 auto;
+        font-size:11px;
+        line-height:1.7;
+        text-align:center;
+    }
+
+    footer a{
+        display:inline-block;
+    }
+
+}
+
+
+/* ===================================
+   MALÉ MOBILY – do 360px
+=================================== */
+
+@media (max-width:360px){
+
+    .content-section .container{
+        width:90%;
+    }
+
+    .logo img{
+        width:135px;
+    }
+
+    .content-section h2,
+    #intro h2,
+    #services h2,
+    #blog h2,
+    #about h2{
+        font-size:25px;
+    }
+
+    .content-section p,
+    .checks li{
+        font-size:15px;
+    }
+
+    .mobile-menu{
+        padding-top:70px;
+    }
+
+    .mobile-menu a{
+        font-size:18px;
+        margin-bottom:8px;
+    }
+
+    .mobile-menu .mobile-cta{
+        font-size:14px;
+        padding:13px 18px;
+    }
+
+}
+
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -283,26 +1898,25 @@ footer p{
                 <img src="logo1.png" alt="Kruh otevřené rodiny">
             </a>
 
-            <ul class="menu">
-                <li><a href="#">Domů</a></li>
-                <li><a href="#about">O mně</a></li>
-                <li><a href="#services">Semináře</a></li>
-                <li><a href="#blog">Kurzy</a></li>
-                <li><a href="#events">Pro maminky a pečující</a></li>
-                <li><a href="#events">Propojení rodičů</a></li>
-                <li><a href="#contact">Kontakt</a></li>
-            </ul>
+           <ul class="menu">
+    <li><a href="#">Domů</a></li>
+    <li><a href="#intro">Úvod</a></li>
+    <li><a href="#services">Semináře</a></li>
+    <li><a href="#blog">Kurzy</a></li>
+    <li><a href="#about">O mně</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+</ul>
 
 <a href="#contact" class="cta">
     Pojďme se spojit
 </a>
 
             
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Otevřít menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
 
         </nav>
 
@@ -310,15 +1924,22 @@ footer p{
 
 <div class="mobile-menu" id="mobileMenu">
 
+    <button class="close-menu" aria-label="Zavřít menu">×</button>
+
     <a href="#">Domů</a>
-    <a href="#about">O mně</a>
+    <a href="#intro">Úvod</a>
     <a href="#services">Semináře</a>
     <a href="#blog">Kurzy</a>
-    <a href="#events">Pro maminky a pečující</a>
-    <a href="#events">Propojení rodičů</a>
+    <a href="#about">O mně</a>
     <a href="#contact">Kontakt</a>
 
+    <a href="#contact" class="mobile-cta">
+        Pojďme se spojit
+    </a>
+
 </div>
+
+<div class="menu-overlay" id="menuOverlay"></div>
 
 <section class="hero">
 
@@ -326,63 +1947,72 @@ footer p{
 
 </section>
 
-    <section id="intro" class="intro">
+    <section id="intro" class="content-section">
+<div class="container"><div class="split"><img class="art" src="strom-rodina.webp" alt="Strom a rodina" loading="lazy"><div><h2>O čem je Kruh otevřené rodiny?</h2>
+<p>Všichni se rodíme do kruhu rodiny, kde jsme s maminkou a tatínkem – a pokud máme, tak i se sourozenci. Oni dávají našemu životu naše základní téma, úkol.<br> V prvních letech života integrujeme jejich postoje, nastavení i hodnoty.</p>
+<p>Postupně během života poznáváme, kdo jsme my, objevujeme vlastní integritu i to, odkud pocházíme a vycházíme. Můžeme tvořit a žít svůj vlastní život.</p></div></div>
+<details class="intro-more"><summary>Více o přístupu</summary>
+<p>Do našeho života přicházejí naši učitelé – nejen ze školy – naši přátelé i ti, kteří nám dávají náročnější lekce, abychom zvládli to, k čemu jsme se rozhodli. Vytvářejí se další kruhy těch, se kterými máme podobné záměry, zájmy i témata k překonávání překážek a zvládání úkolů. To vše jsou naše kruhy, které se proměňují tak, jak se proměňujeme, rosteme a vyvíjíme se my sami.</p>
+<p>My sami tvoříme kruhy druhým – našim dětem nebo dětem, které jsou nám svěřené. Otevřená rodina znamená, že alespoň jeden člen rodiny je otevřený a směřuje ke své integritě. Nezůstává uvízlý, hledá a nachází.</p>
+<p>Když jsem otevřený, neznamená to, že jsem lepší než ten, kdo jede v nějakých kolejích. Nevypovídá to nic o hodnotě člověka. Znamená to, že se začínám více otevírat vhledům, nadhledu a širším souvislostem (stejně nikdy nevíme všechno). Začínám být bdělejší (neznamená to ostražitější).</p>
+<p>Když jsem uvědomělý, neznamená to, že jsem chytřejší. Znamená to, že si začínám uvědomovat své části, sám sebe a své vztahy.</p>
+<p>Když jsem otevřený, znamená to, že se učím něco o sobě a prožívat svůj život naplno. Učím se vnímat zranění i v druhých (bez hodnocení), vnímat své hranice a stanovovat je tak, aby nebyly zraňující.</p>
+<p>Vyjít z rodinných dogmat není lehké ani jednorázové. Není to nic proti rodině, naopak – rodina je zdrojem pro celistvost a celistvost je láska.</p>
 
+<button type="button" class="intro-close">
+    Zobrazit méně
+</button>
+
+</details></div></section>
+<section class="content-section alt" id="values"><div class="container values">
+<article class="value"><img src="srdicko.webp" alt="" loading="lazy"><h3>Otevřenost</h3><p>znamená hledat, vnímat širší souvislosti a být bdělejší.</p></article>
+<article class="value"><img src="lotus-cisty.webp" alt="" loading="lazy"><h3>Uvědomění</h3><p>je poznávání vlastních částí, sebe sama a vztahů.</p></article>
+<article class="value"><img src="respekt-cisty.webp" alt="" loading="lazy"><h3>Respekt</h3><p>k sobě i druhým, k jejich zraněním a hranicím – bez hodnocení.</p></article></div></section>
+<section id="services" class="content-section"><div class="container split reverse"><div><h2>Inspirační semináře pro rodiče</h2>
+<img class="familylab-label" src="familylab.png" alt="Pod záštitou Familylabu"><p>Organizace, která podporuje rodiče a odborníky školí ve výcviku vztahových kompetencí.</p><ul class="checks"><li>Jak rozvíjet zdravé sebepojetí dětí</li><li>Umění říkat ne bez výčitek svědomí</li><li>Rodičovské vedení</li><li>Poprvé do školy</li><li>Období puberty</li><li>Od páru k rodině</li><li>Nevlastní rodina</li><li>Patchworková rodina</li></ul><p>Chcete-li zlepšit kvalitu vztahů a komunikace ve vaší rodině, jako lektorka vás zvu na tyto semináře.
+<a href="#contact" class="inline-arrow" title="Kontakt" aria-label="Mám zájem o seminář">→</a></p>
+
+<p>Chcete-li zlepšit totéž a také atmosféru ve třídách vašich dětí, můžete oslovit přímo organizaci s žádostí o supervizi.
+<a href="https://www.familylab.cz/" target="_blank" rel="noopener noreferrer" class="inline-arrow" title="Navštívit Familylab" aria-label="Navštívit Familylab">→</a></p></div><img class="portrait" src="dasa-seminare.webp" alt="Dáša v přírodě" loading="lazy"></div></section>
+<section id="blog" class="content-section alt"><div class="container split"><img class="course-image" src="kurzy-deti2.png" alt="Kameny se srdcem" loading="lazy"><div><h2>Kurz Hravostí k sobě</h2>
+<p>Masážní sestava v rámci programu haptické interakce MISP (Massage in Schools Programme) podpoří pozitivní společné činnosti vašich dětí s vámi, pomáhá zklidnit se a lépe se soustředit na běžné každodenní činnosti a učení, podporuje kontakt se sebou, sebepoznání, vztah s vámi a radost z plného prožívání.</p><p>MISP pomůže vytvářet příjemnou, podporující atmosféru v rodině a respektující atmosféru ve třídě vašich dětí, pokud je zaveden přímo do škol.</p><ul class="checks course-list"><li>Hry pro učení spojené s pohybem</li><li>Hravá dechová cvičení a techniky všímavé pozornosti</li><li>Relaxační kreslení a čtení knih a příběhů</li><li>Hravé karty k poznávání emocí, pocitů a způsobů, jak se vést ke klidu nebo k aktivitě a kreativitě</li></ul></div></div></section>
+
+<section id="about" class="content-section">
     <div class="container">
+        <div class="split">
+            <img class="portrait" src="dasa-omne.webp" alt="Dáša Bašová" loading="lazy">
 
-        <h2>Kruh otevřené rodiny</h2>
+            <div>
+                <h2>Jmenuji se Dáša Bašová</h2>
 
-        <div class="intro-line"></div>
+                <p>Projekt Kruh otevřené rodiny má své kořeny už před více než deseti lety.</p>
 
-        <p>
-            Všichni se rodíme do kruhu rodiny, kde jsme s maminkou a tatínkem - a pokud máme,
-            tak i se sourozenci. Oni dávají našemu životu naše základní téma, úkol.
-            V prvních letech života integrujeme jejich postoje, nastavení i hodnoty.
-        </p>
+                <p>Tenkrát jsem jako žena toužící stát se mámou věděla, že chci své děti vést respektujícím přístupem. Myslela jsem si, že vím, co chci a kdo jsem. Jako vystudovaná zdravotní sestra s výcvikem v psychoterapeutických a psychosomatických přístupech jsem také věděla, že kořeny potíží se zdravím a ve vztazích pramení v dětství.</p>
 
-        <p>
-            Postupně během života poznáváme kdo jsme my, objevujeme vlastní integritu
-            i to, odkud pocházíme a vycházíme. Můžeme tvořit a žít svůj vlastní život.
-        </p>
+                <p>Během dvou let jsem úplně ztratila iluze. Můj koncept toho, kdo jsem, se totálně rozložil a začalo se to projevovat na mém zdraví i vztazích. Tenkrát jsem byla docela daleko od svých přátel i původní rodiny a poprvé jsem kolem sebe prostřednictvím e-mailů vytvořila svůj osobní projekt – S.O.S. skupinu. Psali jsme si a volali na dálku.</p>
 
-        <p>
-            Do našeho života přicházejí naši učitelé – nejen ze školy – naši přátelé
-            i ti, kteří nám dávají náročnější lekce, abychom zvládli to,
-            k čemu jsme se rozhodli.
-        </p>
+                <p>To jsou kořeny dnešního projektu. Mezitím se vytvořila velká síť lidí, kteří pomohli mně a mé rodině. Začala jsem vytvářet nové vztahy, posílila a uzdravila své rodinné vztahy (je to stále v procesu) a získala mnoho zkušeností a vědomostí o různých možnostech.</p>
 
-        <p>
-            Vytvářejí se další kruhy těch, se kterými máme podobné záměry, zájmy
-            i témata k překonávání překážek a zvládání úkolů. To vše jsou naše kruhy, které se proměňují
-            tak, jak se proměňujeme, rosteme a vyvíjíme se my sami.
-        </p>
+                <p>Přála bych si, aby rodiče nebo průvodci dětí, kteří toto potřebují a hledají, našli podporu třeba i tady, v tomto prostoru.</p>
+            </div>
+        </div>
 
-        <p>
-            My sami tvoříme kruhy druhým – našim dětem nebo dětem, které jsou nám svěřené.
-            Otevřená rodina znamená, že alespoň jeden člen rodiny je otevřený a
-            směřuje ke své integritě. Nezůstává uvízlý, hledá a nachází.
-        </p>
+        <div class="about-divider"></div><details id="education" class="education"><summary>Vzdělání a kurzy</summary><ul class="timeline"><li><strong>2003–2007</strong> Střední zdravotnická škola Hradec Králové (dálkovou formou)</li><li><strong>2009</strong> Masér pro sportovní a rekondiční masáže</li><li><strong>2009–2010</strong> Certifikovaný sebezkušenostní kurz psychoterapeutických přístupů ve zdravotnictví</li><li><strong>2011</strong> Certifikovaný základní kurz bazální stimulace</li><li><strong>2017</strong> Certifikovaný nástavbový kurz bazální stimulace</li><li><strong>2020</strong> Kurz pro instruktory haptické interakce MISP (Program masáží ve školách a rodinách)</li><li><strong>2020–2024</strong> Online kurzy mindfulness, práce s tělem a myslí</li><li><strong>2022</strong> Základní kurz Zen Shiatsu</li><li><strong>2024</strong> Prožitkový seminář trauma informovaných přístupů v práci s lidmi</li><li><strong>2025</strong> Sebezkušenostní výcvik vztahových kompetencí Familylabu</li></ul>
 
-    </div>
+<button type="button" class="intro-close education-close">
+    Zobrazit méně
+</button>
 
-</section>
+</details></div></section>
 
-<section id="about" class="section"></section>
-
-<section id="services" class="section"></section>
-
-<section id="blog" class="section"></section>
-
-<section id="events" class="section"></section>
-
-<section id="contact" class="section"></section>
-
+<section id="offer" class="content-section alt center"><div class="container"><h2>Služby</h2><div class="heart-line" aria-hidden="true">♡</div><div class="services-grid"><article class="service"><h3>Inspirační semináře</h3><p>Pro rodiče pod záštitou Familylabu.</p><a class="button" href="#services">Více o seminářích</a></article><article class="service"><h3>Hravostí k sobě</h3><p>Kurzy a workshopy pro děti s rodiči.</p><a class="button" href="#blog">Více o kurzu</a></article><article class="service"><h3>Masáže a relaxace</h3><p>Uvolňující masáže a relaxační techniky.</p><a class="button" href="#contact">Kontakt</a></article></div></div></section>
+<section id="contact" class="content-section center"><div class="container"><h2>Pojďme se spojit</h2><div class="heart-line" aria-hidden="true">♡</div><p>Dáša Bašová</p><p>Kontaktní údaje doplníme po poradě - potřebuji to s tebou probrat.</p><!-- Doplnit telefon, e-mail, místo a IČO podle klientky. --></div></section>
 <footer>
 
     <img src="logo1.png" alt="Logo">
 
     <p>
-        © 2026 Kruh otevřené rodiny. Všechna práva vyhrazena.
+        © 2026 Kruh otevřené rodiny. Všechna práva vyhrazena. · <a href="https://zajait.cz/">Tvorba webu ZajaIT</a>
     </p>
 
 </footer>
@@ -401,19 +2031,82 @@ window.addEventListener('scroll', () => {
 
 });
 
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
+const hamburger=document.getElementById('hamburger');
+const mobileMenu=document.getElementById('mobileMenu');
+function toggleMenu(open){mobileMenu.classList.toggle('active',open);document.body.classList.toggle('menu-open',open);hamburger.setAttribute('aria-expanded',String(open));}
+hamburger.addEventListener('click',()=>toggleMenu(!mobileMenu.classList.contains('active')));
+document.getElementById('menuOverlay').addEventListener('click',()=>toggleMenu(false));
+document.querySelectorAll('.mobile-menu a,.close-menu').forEach(el=>el.addEventListener('click',()=>toggleMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+window.addEventListener('resize',()=>{if(innerWidth>1024)toggleMenu(false)});
+document.querySelectorAll('a[href="#education"]').forEach(a=>a.addEventListener('click',()=>document.getElementById('education').open=true));
 
-hamburger.addEventListener('click', () => {
-    mobileMenu.classList.toggle('active');
+window.addEventListener('beforeunload', () => {
+    sessionStorage.setItem('scrollPosition', window.scrollY);
 });
 
-document.querySelectorAll('.mobile-menu a').forEach(link => {
+window.addEventListener('load', async () => {
+    try {
+        await document.fonts.ready;
 
-    link.addEventListener('click', () => {
-        mobileMenu.classList.remove('active');
+        if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+            window.scrollTo({
+                top: Number(sessionStorage.getItem('scrollPosition') || 0),
+                behavior: 'instant'
+            });
+        }
+    } finally {
+        document.documentElement.style.visibility = 'visible';
+    }
+});
+
+const introDetails = document.querySelector('.intro-more');
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    introDetails.open = sessionStorage.getItem('introOpen') === 'true';
+}
+
+introDetails.addEventListener('toggle', () => {
+    sessionStorage.setItem('introOpen', String(introDetails.open));
+});
+
+const educationDetails = document.getElementById('education');
+
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    educationDetails.open = sessionStorage.getItem('educationOpen') === 'true';
+}
+
+educationDetails.addEventListener('toggle', () => {
+    sessionStorage.setItem('educationOpen', String(educationDetails.open));
+});
+
+const introClose = document.querySelector('.intro-close');
+
+introClose.addEventListener('click', () => {
+    introDetails.open = false;
+
+    introDetails.querySelector('summary').focus({
+        preventScroll: true
     });
 
+    introDetails.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+});
+
+const educationClose = document.querySelector('.education-close');
+
+educationClose.addEventListener('click', () => {
+    educationDetails.open = false;
+
+    educationDetails.querySelector('summary').focus({
+        preventScroll: true
+    });
+
+    educationDetails.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
 });
 
 </script>
